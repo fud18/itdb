@@ -274,9 +274,9 @@ switch ($_GET['action']) {
 	$req="php/about.php";
 	break;
   default: 
-	$title="";
+	$title="Dashboard";
 	$stitle="";
-	$req="php/home.php";
+	$req="php/dashboard.php";
 	break;
 }
 if (isset($_GET['id'])) 
