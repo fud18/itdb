@@ -24,15 +24,13 @@ $base = htmlspecialchars($scriptname, ENT_QUOTES, 'UTF-8');
     <p>Inventory, locations, and asset administration in one place.</p></div>
     <a class="itdb-primary-action" href="<?php echo $base; ?>?action=edititem&amp;id=new">+ Add hardware</a>
   </header>
-  <form class="itdb-quicksearch" action="<?php echo $base; ?>" method="get">
-    <input type="hidden" name="action" value="listitems">
-    <label for="itdb-dashboard-search">Find inventory</label>
+  <div class="itdb-quicksearch">
+    <strong>Find inventory</strong>
     <div class="itdb-search-row">
-      <input id="itdb-dashboard-search" type="search" placeholder="Open the hardware inventory to search by asset, serial or DNS name" readonly aria-describedby="itdb-search-help">
+      <p>Use the existing searchable hardware table to find assets by serial, DNS name, model or location.</p>
       <a class="itdb-secondary-action" href="<?php echo $base; ?>?action=listitems">Search hardware</a>
     </div>
-    <small id="itdb-search-help">Search is handled by the existing inventory table. No search query is submitted from this dashboard.</small>
-  </form>
+  </div>
   <div class="itdb-metric-grid">
     <?php foreach ($metrics as $metric): ?>
       <article class="itdb-metric">
