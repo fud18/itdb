@@ -29,3 +29,13 @@ This branch introduces an additive, responsive visual refresh **without changing
 
 ## Follow-up
 Handle the security items as small, separately reviewed changes after the additive UI refresh. Avoid replacing the application wholesale until there is test coverage for data migrations and business rules.
+
+## Phase 2 — read-only dashboard (2026-12-17)
+- `index.php` now uses `php/dashboard.php` as its default authenticated home view; the former `php/home.php` remains in the repository for rollback.
+- Counts use fixed, hard-coded SQLite table names: `items`, `software`, `locations`, `racks`, `contracts`, `invoices`. Database query errors are logged and display an em dash instead of fabricated counts.
+- All dashboard links preserve existing `?action=...` routes and no new write operations are introduced.
+- `.github/workflows/php-syntax.yml` lints changed PHP files in GitHub Actions. This is a syntax-only check, **not** functional, browser, or security testing.
+- Dashboard descriptions are currently English; translations and permission-aware shortcuts should be added in a later pass.
+- Rollback: revert the default route to `php/home.php` and remove the added dashboard CSS. No database restoration is necessary for the dashboard-only changes.
+
+**Do not deploy before checking** actual counts, role permissions, all navigation targets, responsive behavior, and the PHP version used by the installed server. Existing application security findings remain unresolved.
